@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max's Everyday Confidence Club</title>
+<style>
+:root {
+  --teal: #1a9b8e;
+  --orange: #ff7a3d;
+  --cream: #fff9f0;
+  --dark: #2c3e50;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(160deg, #fff9f0 0%, #e8f7f5 100%);
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(90deg, var(--teal), #16a085);
+  color: white;
+  text-align: center;
+  padding: 2.2rem 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+header h1 { margin: 0; font-size: 2.4rem; }
+header p { margin: 0.4rem 0 0; font-size: 1.15rem; opacity: 0.95; }
+nav {
+  background: var(--dark);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 1rem;
+}
+nav button {
+  background: var(--orange); color: white; border: none; padding: 0.7rem 1.2rem;
+  border-radius: 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;
+}
+nav button:hover, nav button.active { background: #ff5a1a; transform: translateY(-2px); }
+main { max-width: 920px; margin: 1.5rem auto; padding: 0 1rem; }
+section { display: none; background: white; border-radius: 18px; padding: 1.8rem; margin-bottom: 1.5rem; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+section.active { display: block; }
+h2 { color: var(--teal); border-bottom: 3px solid var(--orange); padding-bottom: 0.4rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.aff-card, .flip-card {
+  background: #fff; border: 3px solid var(--teal); border-radius: 14px; padding: 1.3rem;
+  text-align: center; cursor: pointer; min-height: 110px; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; transition: transform 0.2s;
+}
+.aff-card:hover { transform: scale(1.04); }
+.flip-card { perspective: 800px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 0.8rem; border-radius: 11px;
+}
+.flip-back { background: #e8f8f5; transform: rotateY(180deg); border-color: #27ae60; }
+#breathing {
+  width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, #a8e6cf, var(--teal));
+  margin: 1.5rem auto; display: flex; align-items: center; justify-content: center;
+  font-weight: bold; color: white; transition: transform 3.5s ease;
+  box-shadow: 0 0 25px rgba(26,155,142,0.4);
+}
+#breathing.expand { transform: scale(1.35); }
+.story { background: #f8fffe; padding: 1.4rem; border-radius: 12px; border-left: 5px solid var(--teal); margin: 1rem 0; }
+.strength-item { background: #fff3e0; padding: 0.4rem 0.9rem; margin: 0.25rem; border-radius: 20px; display: inline-block; }
+#strengths-jar { min-height: 90px; background: #fffaf0; border: 3px dashed var(--orange); border-radius: 12px; padding: 1rem; }
+button.action {
+  background: var(--orange); color: white; border: none; padding: 0.7rem 1.4rem; border-radius: 25px;
+  cursor: pointer; font-weight: 600; margin: 0.4rem;
+}
+button.action:hover { background: #e65c00; }
+.journal-entry label { display: block; font-weight: 600; margin-top: 0.8rem; }
+.journal-entry textarea, .journal-entry input { width: 100%; padding: 0.7rem; border: 2px solid #ddd; border-radius: 8px; }
+.score { font-size: 1.4rem; color: var(--orange); font-weight: bold; }
+footer { text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 Max's Everyday Confidence Club</h1>
+  <p>Feeling comfortable being you — at school, with new people, and every day.</p>
+</header>
+<nav>
+  <button onclick="show('home')" class="active">Home</button>
+  <button onclick="show('affirmations')">Everyday Affirmations</button>
+  <button onclick="show('flip')">Flip the Thought</button>
+  <button onclick="show('breathe')">Calm Breathing</button>
+  <button onclick="show('strengths')">My Strengths</button>
+  <button onclick="show('stories')">Max's Everyday Stories</button>
+  <button onclick="show('journal')">Daily Journal</button>
+  <button onclick="show('plan')">Weekly Plan</button>
+</nav>
+<main>
+  <section id="home" class="active">
+    <h2>Welcome!</h2>
+    <p>Hi! I'm Max. I'm almost 8 and sometimes I overthink or feel unsure — at school, when I meet new kids, or when I talk to adults. This place helps me practice feeling more comfortable in my own skin.</p>
+    <p>You can flip unhelpful thoughts, collect things you're good at, practice calm breathing, read stories about me, and write about your day.</p>
+    <p><strong>Confidence points:</strong> <span class="score" id="total-score">0</span></p>
+    <div style="text-align:center; font-size:4.5rem; margin:1.5rem 0;">😊</div>
+    <p style="text-align:center;"><em>“I can be myself, even when it feels a little new or different.”</em></p>
+  </section>
+
+  <section id="affirmations">
+    <h2>Everyday Affirmation Cards</h2>
+    <p>Click a card and say it out loud (or in your head). These help before school, meeting people, or anytime you feel unsure.</p>
+    <div class="card-grid" id="aff-grid"></div>
+    <button class="action" onclick="addScore(5)">I said one! +5</button>
+  </section>
+
+  <section id="flip">
+    <h2>Flip the Thought</h2>
+    <p>Click to flip a worry or mean thought into a more helpful one.</p>
+    <div class="card-grid" id="flip-grid"></div>
+    <button class="action" onclick="addScore(10)">I flipped one! +10</button>
+  </section>
+
+  <section id="breathe">
+    <h2>Calm Breathing</h2>
+    <p>Use this before school, when meeting someone new, or when your thoughts start spinning. Watch the circle grow and shrink with your breath.</p>
+    <div id="breathing">Breathe In</div>
+    <button class="action" onclick="startBreathing()">Start</button>
+    <button class="action" onclick="addScore(5)">I did it! +5</button>
+    <p id="breath-status">Ready...</p>
+  </section>
+
+  <section id="strengths">
+    <h2>Things I'm Good At / Like About Me</h2>
+    <p>Click ones that fit you, or add your own. Review them when you feel unsure.</p>
+    <div>
+      <button class="action" onclick="addStrength('Kind to others')">Kind</button>
+      <button class="action" onclick="addStrength('Curious')">Curious</button>
+      <button class="action" onclick="addStrength('Brave to try new things')">Brave to try</button>
+      <button class="action" onclick="addStrength('Good listener')">Good listener</button>
+      <button class="action" onclick="addStrength('Funny')">Funny</button>
+      <button class="action" onclick="addStrength('Helpful')">Helpful</button>
+      <button class="action" onclick="addStrength('Creative')">Creative</button>
+    </div>
+    <input type="text" id="custom-strength" placeholder="Add your own..." style="width:55%; padding:0.5rem; margin:0.8rem 0;">
+    <button class="action" onclick="addCustom()">Add</button>
+    <div id="strengths-jar"></div>
+    <button class="action" onclick="addScore(5)">Added one! +5</button>
+  </section>
+
+  <section id="stories">
+    <h2>Stories About Max in Everyday Life</h2>
+    <div id="stories-list"></div>
+  </section>
+
+  <section id="journal">
+    <h2>My Daily Confidence Journal</h2>
+    <div class="journal-entry">
+      <label>Date:</label>
+      <input type="date" id="j-date">
+      <label>3 good things or wins today (even small):</label>
+      <textarea id="j-wins" rows="3"></textarea>
+      <label>One time I felt a little unsure or nervous, and what I did:</label>
+      <textarea id="j-nervous" rows="2"></textarea>
+      <label>A thought I flipped:</label>
+      <textarea id="j-flip" rows="2"></textarea>
+      <label>How comfortable I felt being myself today (1-10):</label>
+      <input type="number" id="j-feel" min="1" max="10">
+    </div>
+    <button class="action" onclick="saveJournal()">Save</button>
+    <div id="journal-list"></div>
+  </section>
+
+  <section id="plan">
+    <h2>Weekly Everyday Confidence Plan</h2>
+    <div id="plan-content"></div>
+  </section>
+</main>
+<footer>For kids learning to feel more comfortable being themselves every day. 🌟</footer>
+
+<script>
+const affirmations = [
+  "I can be myself.",
+  "It's okay to feel nervous sometimes.",
+  "I can say hello even if it feels a little awkward.",
+  "Adults are just people too.",
+  "I am learning how to handle new situations.",
+  "My thoughts are not always true.",
+  "I can take a breath and try.",
+  "I belong.",
+  "I am enough just as I am.",
+  "Mistakes help me learn.",
+  "I can be kind to myself.",
+  "New people might become friends."
+];
+
+const flips = [
+  { bad: "They won't like me.", good: "Some kids will like me if I'm myself. I can try saying hi." },
+  { bad: "I'll say something dumb.", good: "It's okay if I don't say the perfect thing. I can still try." },
+  { bad: "The teacher will be mad.", good: "Teachers help kids learn. I can ask if I need help." },
+  { bad: "I'm different and that's bad.", good: "Being different is okay. I have my own strengths." },
+  { bad: "I always mess up.", good: "Sometimes things don't go perfectly, and I can try again." },
+  { bad: "What if they think I'm weird?", good: "I can't control what others think. I can be kind and myself." }
+];
+
+const stories = [
+  {
+    title: "Max Meets a New Kid at School",
+    text: `Max saw a new boy sitting alone at lunch. His stomach felt tight. “What if he doesn’t want to talk to me? What if I say the wrong thing?”
+
+He took one slow breath (like the breathing circle) and walked over. “Hi, I’m Max. Want to sit with us?” The boy smiled a little and said yes. It wasn’t perfect — Max’s voice was a bit shaky — but it worked. Later he flipped the thought: “I can say hello even when I feel nervous.” He wrote it in his journal as a win.`
+  },
+  {
+    title: "Talking to the Teacher",
+    text: `Max didn’t understand the math problem. The mean thought said, “If I raise my hand, everyone will know I’m dumb.” He waited, then remembered: adults are just people, and teachers are there to help.
+
+He raised his hand. The teacher explained it kindly. After class he told himself, “Asking for help is brave, not dumb.” That night he added “Brave enough to ask questions” to his strengths list.`
+  },
+  {
+    title: "Feeling Comfortable at a Family Gathering",
+    text: `At a family party there were adults Max didn’t know well. He wanted to stay next to his parents. One uncle asked him about school. Max’s mind raced with “What should I say?”
+
+He used his cue: “I can be myself.” He answered simply, “I like basketball and drawing.” The uncle smiled. Max realized he didn’t have to be super interesting — just himself was enough. He felt a little more comfortable in his own skin by the end of the day.`
+  }
+];
+
+const weeklyPlan = `
+<h3>Sample Weekly Plan (everyday life focus)</h3>
+<ul>
+<li><strong>Monday:</strong> Morning affirmation. After school: journal one win and one time you felt unsure.</li>
+<li><strong>Tuesday:</strong> Practice saying hello or smiling at one person (kid or adult). Flip any mean thoughts that come up.</li>
+<li><strong>Wednesday:</strong> Calm breathing before school or homework. Add one strength to your list.</li>
+<li><strong>Thursday:</strong> Role-play with a parent: meeting a new kid or answering an adult’s question.</li>
+<li><strong>Friday:</strong> Notice one thing you like about yourself. Family time being yourself.</li>
+<li><strong>Saturday:</strong> Try something small and new (game, activity, conversation). Journal about it.</li>
+<li><strong>Sunday:</strong> Read one Max story. Set one tiny goal for the week (e.g., “say hi to someone new”).</li>
+</ul>
+<p><em>Keep it light. The goal is feeling a little more comfortable being you, one small step at a time.</em></p>
+`;
+
+let score = parseInt(localStorage.getItem('everydayScore') || '0');
+document.getElementById('total-score').textContent = score;
+
+function addScore(n) {
+  score += n;
+  localStorage.setItem('everydayScore', score);
+  document.getElementById('total-score').textContent = score;
+}
+
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (event && event.target) event.target.classList.add('active');
+  if (id === 'affirmations') loadAff();
+  if (id === 'flip') loadFlips();
+  if (id === 'stories') loadStories();
+  if (id === 'journal') loadJournal();
+  if (id === 'plan') document.getElementById('plan-content').innerHTML = weeklyPlan;
+  if (id === 'strengths') loadStrengths();
+}
+
+function loadAff() {
+  const grid = document.getElementById('aff-grid');
+  grid.innerHTML = '';
+  affirmations.forEach(a => {
+    const d = document.createElement('div');
+    d.className = 'aff-card';
+    d.textContent = a;
+    d.onclick = () => alert('Say it: ' + a);
+    grid.appendChild(d);
+  });
+}
+
+function loadFlips() {
+  const grid = document.getElementById('flip-grid');
+  grid.innerHTML = '';
+  flips.forEach(f => {
+    const c = document.createElement('div');
+    c.className = 'flip-card';
+    c.innerHTML = `<div class="flip-inner"><div class="flip-front">${f.bad}</div><div class="flip-back">${f.good}</div></div>`;
+    c.onclick = () => c.classList.toggle('flipped');
+    grid.appendChild(c);
+  });
+}
+
+function loadStories() {
+  const list = document.getElementById('stories-list');
+  list.innerHTML = '';
+  stories.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'story';
+    d.innerHTML = `<h3>${s.title}</h3><p>${s.text.replace(/\n/g, '<br>')}</p>`;
+    list.appendChild(d);
+  });
+}
+
+let breathTimer;
+function startBreathing() {
+  const ball = document.getElementById('breathing');
+  const status = document.getElementById('breath-status');
+  let count = 0;
+  clearInterval(breathTimer);
+  breathTimer = setInterval(() => {
+    if (count % 2 === 0) {
+      ball.classList.add('expand');
+      ball.textContent = 'Breathe In';
+      status.textContent = 'In slowly...';
+    } else {
+      ball.classList.remove('expand');
+      ball.textContent = 'Breathe Out';
+      status.textContent = 'Out slowly...';
+    }
+    count++;
+    if (count >= 8) {
+      clearInterval(breathTimer);
+      ball.textContent = 'Done';
+      status.textContent = 'Nice work calming your body.';
+    }
+  }, 3500);
+}
+
+function addStrength(text) {
+  const jar = document.getElementById('strengths-jar');
+  const s = document.createElement('span');
+  s.className = 'strength-item';
+  s.textContent = text;
+  jar.appendChild(s);
+  let arr = JSON.parse(localStorage.getItem('everydayStrengths') || '[]');
+  arr.push(text);
+  localStorage.setItem('everydayStrengths', JSON.stringify(arr));
+}
+function addCustom() {
+  const i = document.getElementById('custom-strength');
+  if (i.value.trim()) { addStrength(i.value.trim()); i.value = ''; }
+}
+function loadStrengths() {
+  const jar = document.getElementById('strengths-jar');
+  jar.innerHTML = '';
+  JSON.parse(localStorage.getItem('everydayStrengths') || '[]').forEach(t => {
+    const s = document.createElement('span');
+    s.className = 'strength-item';
+    s.textContent = t;
+    jar.appendChild(s);
+  });
+}
+
+function saveJournal() {
+  const entry = {
+    date: document.getElementById('j-date').value || new Date().toISOString().split('T')[0],
+    wins: document.getElementById('j-wins').value,
+    nervous: document.getElementById('j-nervous').value,
+    flip: document.getElementById('j-flip').value,
+    feel: document.getElementById('j-feel').value
+  };
+  let j = JSON.parse(localStorage.getItem('everydayJournal') || '[]');
+  j.unshift(entry);
+  localStorage.setItem('everydayJournal', JSON.stringify(j));
+  loadJournal();
+  addScore(10);
+  alert('Saved!');
+}
+function loadJournal() {
+  const list = document.getElementById('journal-list');
+  list.innerHTML = '<h3>Recent Entries</h3>';
+  JSON.parse(localStorage.getItem('everydayJournal') || '[]').slice(0,5).forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'story';
+    d.innerHTML = `<strong>${e.date}</strong><br>Wins: ${e.wins||'-'}<br>Unsure moment: ${e.nervous||'-'}<br>Flipped: ${e.flip||'-'}<br>Comfort: ${e.feel||'-'}/10`;
+    list.appendChild(d);
+  });
+}
+loadAff();
+</script>
+</body>
+</html>
