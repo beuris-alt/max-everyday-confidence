@@ -369,3 +369,37 @@ loadAff();
 </script>
 </body>
 </html>
+
+<!-- Added downloads section -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const main = document.querySelector('main');
+  const downloads = document.createElement('section');
+  downloads.id = 'downloads';
+  downloads.innerHTML = `
+    <h2>Printable Downloads</h2>
+    <p>Print these at home for offline use:</p>
+    <ul>
+      <li><a href="pdfs/Everyday_Affirmation_Cards.pdf" download>Everyday Affirmation Cards (PDF)</a></li>
+      <li><a href="pdfs/Everyday_Confidence_Journal.pdf" download>Everyday Confidence Journal (PDF)</a></li>
+      <li><a href="pdfs/Everyday_Weekly_Plan.pdf" download>Everyday Weekly Plan (PDF)</a></li>
+      <li><a href="pdfs/Max_Everyday_Stories.pdf" download>Max's Everyday Stories (PDF)</a></li>
+    </ul>
+  `;
+  // Insert after the plan or at end of main
+  const planSection = document.getElementById('plan');
+  if (planSection && planSection.nextSibling) {
+    main.insertBefore(downloads, planSection.nextSibling);
+  } else {
+    main.appendChild(downloads);
+  }
+  // Also add a nav button
+  const nav = document.querySelector('nav');
+  if (nav) {
+    const btn = document.createElement('button');
+    btn.textContent = 'Downloads';
+    btn.onclick = function() { show('downloads'); };
+    nav.appendChild(btn);
+  }
+});
+</script>
