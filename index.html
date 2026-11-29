@@ -75,6 +75,22 @@ button.action:hover { background: #e65c00; }
 .journal-entry textarea, .journal-entry input { width: 100%; padding: 0.7rem; border: 2px solid #ddd; border-radius: 8px; }
 .score { font-size: 1.4rem; color: var(--orange); font-weight: bold; }
 footer { text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem; }
+
+.download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.1rem 0; }
+.download-card {
+  background: #fff; border: 3px solid var(--teal); border-radius: 14px; padding: 1.2rem 1.3rem;
+  display: flex; flex-direction: column; gap: 0.45rem;
+}
+.download-card h3 { margin: 0; color: var(--dark); font-size: 1.15rem; }
+.download-card p { margin: 0; }
+.download-card .pages { font-size: 0.9rem; color: #555; font-weight: 600; }
+a.download-btn {
+  display: inline-block; text-align: center; text-decoration: none;
+  background: var(--orange); color: white; padding: 0.75rem 1.2rem; border-radius: 25px;
+  font-weight: 600; margin-top: 0.55rem; min-height: 44px; line-height: 1.4;
+}
+a.download-btn:hover { background: #e65c00; }
+.print-tip { background: #fff3e0; border-radius: 12px; padding: 0.9rem 1rem; margin: 0.4rem 0 0; }
 </style>
 </head>
 <body>
@@ -91,6 +107,7 @@ footer { text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem; }
   <button onclick="show('stories')">Max's Everyday Stories</button>
   <button onclick="show('journal')">Daily Journal</button>
   <button onclick="show('plan')">Weekly Plan</button>
+  <button onclick="show('downloads')">Downloads</button>
 </nav>
 <main>
   <section id="home" class="active">
@@ -169,6 +186,38 @@ footer { text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem; }
   <section id="plan">
     <h2>Weekly Everyday Confidence Plan</h2>
     <div id="plan-content"></div>
+  </section>
+
+  <section id="downloads">
+    <h2>Printable Downloads</h2>
+    <p>Print these at home so you can use them even when you are away from the screen.</p>
+    <div class="download-grid">
+      <article class="download-card">
+        <h3>Everyday Affirmation Cards</h3>
+        <p class="pages">2 pages</p>
+        <p>Cards to say out loud before school, meeting new kids, or anytime you feel unsure.</p>
+        <a class="download-btn" href="pdfs/Everyday_Affirmation_Cards.pdf" download="Everyday_Affirmation_Cards.pdf">Download PDF</a>
+      </article>
+      <article class="download-card">
+        <h3>Everyday Confidence Journal</h3>
+        <p class="pages">7 pages</p>
+        <p>A place to write wins, flipped thoughts, and how comfortable you felt being yourself.</p>
+        <a class="download-btn" href="pdfs/Everyday_Confidence_Journal.pdf" download="Everyday_Confidence_Journal.pdf">Download PDF</a>
+      </article>
+      <article class="download-card">
+        <h3>Everyday Weekly Plan</h3>
+        <p class="pages">1 page</p>
+        <p>A simple week of small practice ideas you can print and hang up.</p>
+        <a class="download-btn" href="pdfs/Everyday_Weekly_Plan.pdf" download="Everyday_Weekly_Plan.pdf">Download PDF</a>
+      </article>
+      <article class="download-card">
+        <h3>Max's Everyday Stories</h3>
+        <p class="pages">1 page</p>
+        <p>Three short stories about Max at school, with a teacher, and at a family gathering.</p>
+        <a class="download-btn" href="pdfs/Max_Everyday_Stories.pdf" download="Max_Everyday_Stories.pdf">Download PDF</a>
+      </article>
+    </div>
+    <p class="print-tip"><strong>Print tip:</strong> These print on regular letter-size paper. Use color if you can, and cut the affirmation cards apart to keep in a backpack or by the door.</p>
   </section>
 </main>
 <footer>For kids learning to feel more comfortable being themselves every day. 🌟</footer>
@@ -369,37 +418,3 @@ loadAff();
 </script>
 </body>
 </html>
-
-<!-- Added downloads section -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const main = document.querySelector('main');
-  const downloads = document.createElement('section');
-  downloads.id = 'downloads';
-  downloads.innerHTML = `
-    <h2>Printable Downloads</h2>
-    <p>Print these at home for offline use:</p>
-    <ul>
-      <li><a href="pdfs/Everyday_Affirmation_Cards.pdf" download>Everyday Affirmation Cards (PDF)</a></li>
-      <li><a href="pdfs/Everyday_Confidence_Journal.pdf" download>Everyday Confidence Journal (PDF)</a></li>
-      <li><a href="pdfs/Everyday_Weekly_Plan.pdf" download>Everyday Weekly Plan (PDF)</a></li>
-      <li><a href="pdfs/Max_Everyday_Stories.pdf" download>Max's Everyday Stories (PDF)</a></li>
-    </ul>
-  `;
-  // Insert after the plan or at end of main
-  const planSection = document.getElementById('plan');
-  if (planSection && planSection.nextSibling) {
-    main.insertBefore(downloads, planSection.nextSibling);
-  } else {
-    main.appendChild(downloads);
-  }
-  // Also add a nav button
-  const nav = document.querySelector('nav');
-  if (nav) {
-    const btn = document.createElement('button');
-    btn.textContent = 'Downloads';
-    btn.onclick = function() { show('downloads'); };
-    nav.appendChild(btn);
-  }
-});
-</script>
